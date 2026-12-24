@@ -8,6 +8,7 @@ A research-only, historical testing platform for comparing deterministic strateg
 
 - Normalized OHLCV candle model and deterministic next-bar-open simulation engine.
 - Timezone-aware CSV loader, Deriv historical candle request/response normalizer, non-destructive data-quality auditor, dataset registry and local ingestion pipeline.
+- `market-ingest` CLI for auditing, fingerprinting and registering normalized CSV datasets with provenance metadata.
 - Basic performance statistics and provisional ranking utilities.
 - Research strategies/indicators: moving-average crossover, Hanging Man confirmation, Ichimoku cloud cross, Wilder ADX, Bollinger Bands, Ichimoku+ADX filter, and a simplified rolling-range structure-break proxy.
 - Deterministic unit tests with synthetic fixtures.
@@ -22,6 +23,23 @@ Requires Python 3.11+.
 python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
+
+Register a local normalized dataset:
+
+```bash
+market-ingest datasets/fx/eurusd_m1.csv \
+  --dataset-id fx-eurusd-m1-2025 \
+  --provider "Provider name" \
+  --asset-class forex \
+  --symbol EUR/USD \
+  --timeframe 1m \
+  --source-timezone UTC \
+  --licence "Exact provider terms or stable source URL" \
+  --licence-status unknown \
+  --expected-interval-seconds 60
+```
+
+See [the ingestion CLI guide](docs/INGESTION_CLI.md). The command preserves the source CSV, writes a local registry manifest and quality report, and prints a JSON summary including the SHA-256 fingerprint. Registration does not verify data authenticity or grant usage rights.
 
 The `market-research` command runs a common-window strategy suite on a normalized historical CSV and exports a provenance-tagged JSON report. See [the research CLI guide](docs/RESEARCH_CLI.md). The static [Market Research Desk](site/index.html) imports these JSON reports locally in the browser and displays the ranking, fold-level evidence and data-quality audit. To publish it, set **Settings → Pages → Build and deployment → Source: GitHub Actions** once, then run **Deploy research dashboard** from the Actions tab. The deployment workflow is manually triggered.
 
@@ -51,6 +69,7 @@ The `market-research` command runs a common-window strategy suite on a normalize
 - `src/market_backtester/quality.py`: non-destructive data-quality auditing.
 - `src/market_backtester/registry.py`: dataset provenance and licence metadata.
 - `src/market_backtester/pipeline.py`: local CSV ingestion and registration.
+- `src/market_backtester/ingest_cli.py`: command-line dataset registration.
 - `src/market_backtester/integrations.py`: read-only imports of MarketLab and TickLab exports, kept as separate evidence types.
 - `src/market_backtester/ranking.py`: provisional eligibility and sorting.
 - `tests/`: deterministic unit tests.
@@ -58,7 +77,6 @@ The `market-research` command runs a common-window strategy suite on a normalize
 - `docs/VALIDATION_PROTOCOL.md`: testing and ranking rules.
 
 The [Market Multipliers Analyzer](https://github.com/teokush/market-multiplier-analyzer) and [TickLab](https://github.com/teokush/ticklab) remain separate specialist projects. Their CSV exports can be imported using the adapters documented in [SPECIALIST_INTEGRATIONS.md](docs/SPECIALIST_INTEGRATIONS.md); their metrics are not pooled into the central OHLC rankings.
-
 
 ## Release status
 
