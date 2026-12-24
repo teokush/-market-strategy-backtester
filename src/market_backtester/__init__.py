@@ -16,6 +16,7 @@ from .strategies import (
 from .registry import DatasetMetadata, read_registry, write_registry, sha256_file
 from .pipeline import IngestedDataset, ingest_and_register_csv
 from .validation import WalkForwardFold, WalkForwardReport, walk_forward_evaluate
+from .research import StrategySuiteResult, RankedResearchResult, evaluate_strategy_suite, rank_walk_forward_reports
 from .integrations import ExternalTradeRecord, import_marketlab_csv, import_ticklab_csv, external_record_counts
 
 __all__ = [
@@ -41,6 +42,10 @@ __all__ = [
     "WalkForwardFold",
     "WalkForwardReport",
     "walk_forward_evaluate",
+    "StrategySuiteResult",
+    "RankedResearchResult",
+    "evaluate_strategy_suite",
+    "rank_walk_forward_reports",
     "ExternalTradeRecord",
     "import_marketlab_csv",
     "import_ticklab_csv",
