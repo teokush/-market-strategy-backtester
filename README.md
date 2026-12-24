@@ -15,10 +15,11 @@ This repository starts with a small, auditable foundation:
 - A JSON dataset registry for provenance, date coverage, checksums and explicit licence-status tracking.
 - A local ingestion pipeline that loads CSVs, audits them, fingerprints source files and registers metadata without modifying source data.
 - Basic performance statistics and provisional ranking utilities.
-- A baseline moving-average crossover strategy.
+- A moving-average crossover smoke-test baseline.
+- An explicitly defined Hanging Man candidate + bearish confirmation research implementation.
 - Unit tests using synthetic fixtures.
 
-The first implementation is deliberately small. The wider strategy inventory is a research backlog, not a claim that all methods are already coded or validated.
+The wider strategy inventory is a research backlog, not a claim that all methods are coded or validated.
 
 ## Quick start
 
@@ -49,7 +50,7 @@ python -m unittest discover -s tests -v
 
 - `src/market_backtester/models.py`: candle and result data structures.
 - `src/market_backtester/engine.py`: event-driven historical simulation.
-- `src/market_backtester/strategies.py`: first baseline strategy.
+- `src/market_backtester/strategies.py`: baseline and candlestick research strategies.
 - `src/market_backtester/data.py`: normalized CSV ingestion.
 - `src/market_backtester/deriv.py`: Deriv historical candle request/response normalization.
 - `src/market_backtester/quality.py`: non-destructive dataset quality auditing.
@@ -66,9 +67,9 @@ python -m unittest discover -s tests -v
 
 ## Roadmap
 
-1. Validate the engine and baseline strategy.
+1. Validate the engine and baseline strategies.
 2. Add and validate provider-neutral historical-data adapters.
-3. Formalize each strategy as deterministic entry/exit rules.
+3. Formalize remaining strategies as deterministic entry/exit rules.
 4. Add asset/timeframe eligibility and data-quality checks.
 5. Run walk-forward and out-of-sample experiments.
 6. Rank only strategies with adequate sample size and robust validation.
