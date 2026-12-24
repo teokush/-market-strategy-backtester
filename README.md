@@ -8,9 +8,10 @@ A research-only, historical testing platform for comparing deterministic strateg
 
 This repository starts with a small, auditable foundation:
 - A normalized OHLCV candle model.
-- A deterministic signal/backtest engine.
-- Explicit next-bar execution to avoid same-bar look-ahead.
-- Basic performance statistics and a baseline moving-average crossover strategy.
+- A deterministic signal/backtest engine with explicit next-bar-open application.
+- A normalized, timezone-aware CSV candle loader.
+- Basic performance statistics and provisional ranking utilities.
+- A baseline moving-average crossover strategy.
 - Unit tests using synthetic fixtures.
 
 The first implementation is deliberately small. The wider strategy inventory is a research backlog, not a claim that all methods are already coded or validated.
@@ -20,6 +21,7 @@ The first implementation is deliberately small. The wider strategy inventory is 
 Requires Python 3.11+.
 
 ```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
@@ -44,6 +46,8 @@ python -m unittest discover -s tests -v
 - `src/market_backtester/models.py`: candle and result data structures.
 - `src/market_backtester/engine.py`: event-driven historical simulation.
 - `src/market_backtester/strategies.py`: first baseline strategy.
+- `src/market_backtester/data.py`: normalized CSV ingestion.
+- `src/market_backtester/ranking.py`: provisional eligibility and sorting.
 - `tests/`: deterministic unit tests.
 - `docs/STRATEGY_CATALOG.md`: strategy inventory and implementation status.
 - `docs/VALIDATION_PROTOCOL.md`: testing and ranking rules.
@@ -51,7 +55,7 @@ python -m unittest discover -s tests -v
 ## Roadmap
 
 1. Validate the engine and baseline strategy.
-2. Add provider-neutral historical-data adapters.
+2. Add and validate provider-neutral historical-data adapters.
 3. Formalize each strategy as deterministic entry/exit rules.
 4. Add asset/timeframe eligibility and data-quality checks.
 5. Run walk-forward and out-of-sample experiments.
