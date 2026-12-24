@@ -48,7 +48,8 @@ python -m unittest discover -s tests -v
 - `src/market_backtester/deriv.py`: Deriv historical candle normalization.
 - `src/market_backtester/quality.py`: non-destructive data-quality auditing.
 - `src/market_backtester/registry.py`: dataset provenance and licence metadata.
-- `src/market_backtester/pipeline.py`: local CSV ingestion and registration.\n- `src/market_backtester/integrations.py`: read-only imports of MarketLab and TickLab exports, kept as separate evidence types.
+- `src/market_backtester/pipeline.py`: local CSV ingestion and registration.
+- `src/market_backtester/integrations.py`: read-only imports of MarketLab and TickLab exports, kept as separate evidence types.
 - `src/market_backtester/ranking.py`: provisional eligibility and sorting.
 - `tests/`: deterministic unit tests.
 - `docs/STRATEGY_CATALOG.md`: strategy inventory and implementation status.
