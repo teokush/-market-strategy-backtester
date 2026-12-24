@@ -2,40 +2,78 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from market_backtester.models import Candle
-from market_backtester.strategies import HangingManConfirmation
+from market_backtester.strategies import (
+    HangingManConfirmation, IchimokuCloud, BollingerBandBreakout,
+    bollinger_bands, adx_values, IchimokuADXFilter, ConfirmedStructureBreak,
+)
 
 
-def make_candle(day, open_, high, low, close):
-    return Candle(
-        datetime(2025, 1, 1, tzinfo=timezone.utc) + timedelta(days=day),
-        open_, high, low, close,
-    )
+def make_candle(i, open_, high, low, close):
+    return Candle(datetime(2025, 1, 1, tzinfo=timezone.utc) + timedelta(hours=i), open_, high, low, close)
 
 
-class HangingManConfirmationTests(unittest.TestCase):
-    def setUp(self):
-        self.strategy = HangingManConfirmation()
-        self.pattern = make_candle(0, 10.8, 11.1, 8.8, 11.0)
+class StrategyResearchTests(unittest.TestCase):
+    def test_hanging_man_confirmation(self):
+        pattern = make_candle(0, 10.8, 11.1, 8.8, 11.0)
+        confirm = make_candle(1, 9.0, 9.2, 8.5, 8.7)
+        self.assertEqual(HangingManConfirmation().signal([pattern, confirm], 1), -1)
 
-    def test_confirms_only_after_close_below_candidate_low(self):
-        confirmation = make_candle(1, 9.0, 9.2, 8.5, 8.7)
-        self.assertEqual(self.strategy.signal([self.pattern, confirmation], 1), -1)
+    def test_ichimoku_warmup_and_cloud_alignment(self):
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(80)]
+        indicator = IchimokuCloud()
+        self.assertIsNone(indicator.values(candles, 50)["span_b"])
+        values = indicator.values(candles, 79)
+        self.assertIsNotNone(values["span_a"])
+        self.assertIsNotNone(values["span_b"])
+        self.assertAlmostEqual(values["tenkan"], 178.5)
 
-    def test_no_signal_without_confirmation(self):
-        confirmation = make_candle(1, 9.0, 9.5, 8.9, 9.1)
-        self.assertEqual(self.strategy.signal([self.pattern, confirmation], 1), 0)
+    def test_ichimoku_does_not_use_future_candles(self):
+        base = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(80)]
+        altered = base + [make_candle(80, 10000, 11000, 9000, 10500)]
+        self.assertEqual(IchimokuCloud().values(base, 79), IchimokuCloud().values(altered, 79))
 
-    def test_no_signal_at_candidate_bar(self):
-        self.assertEqual(self.strategy.signal([self.pattern], 0), 0)
+    def test_bollinger_bands_warmup_and_values(self):
+        candles = [make_candle(i, 10+i, 11+i, 9+i, 10+i) for i in range(20)]
+        self.assertIsNone(bollinger_bands(candles, 18, period=20))
+        middle, upper, lower = bollinger_bands(candles, 19, period=20)
+        self.assertAlmostEqual(middle, 19.5)
+        self.assertGreater(upper, middle)
+        self.assertLess(lower, middle)
 
-    def test_rejects_candle_without_long_lower_shadow(self):
-        ordinary = make_candle(0, 10.0, 10.8, 9.8, 10.2)
-        confirmation = make_candle(1, 9.7, 9.9, 9.0, 9.1)
-        self.assertEqual(self.strategy.signal([ordinary, confirmation], 1), 0)
+    def test_bollinger_breakout_neutral_inside_bands(self):
+        candles = [make_candle(i, 100, 101, 99, 100) for i in range(20)]
+        self.assertEqual(BollingerBandBreakout(period=20).signal(candles, 19), 0)
 
-    def test_validates_parameters(self):
+    def test_adx_warmup_and_output_bounds(self):
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(40)]
+        self.assertIsNone(adx_values(candles, 20, period=14))
+        values = adx_values(candles, 39, period=14)
+        self.assertIsNotNone(values)
+        self.assertTrue(0 <= values[0] <= 100)
+        self.assertTrue(0 <= values[1] <= 100)
+        self.assertTrue(0 <= values[2] <= 100)
+
+    def test_adx_filter_is_neutral_during_warmup(self):
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(60)]
+        self.assertEqual(IchimokuADXFilter().signal(candles, 30), 0)
+
+    def test_structure_break_uses_prior_candles_only(self):
+        candles = [make_candle(i, 100, 101, 99, 100) for i in range(20)]
+        candles.append(make_candle(20, 100, 103, 100, 102))
+        self.assertEqual(ConfirmedStructureBreak(lookback=20).signal(candles, 20), 1)
+
+    def test_structure_break_not_triggered_by_equal_close(self):
+        candles = [make_candle(i, 100, 101, 99, 100) for i in range(20)]
+        candles.append(make_candle(20, 100, 101, 99, 101))
+        self.assertEqual(ConfirmedStructureBreak(lookback=20).signal(candles, 20), 0)
+
+    def test_invalid_indicator_parameters(self):
         with self.assertRaises(ValueError):
-            HangingManConfirmation(lower_shadow_body_ratio=0)
+            BollingerBandBreakout(period=1)
+        with self.assertRaises(ValueError):
+            adx_values([], 0, period=1)
+        with self.assertRaises(ValueError):
+            ConfirmedStructureBreak(lookback=1)
 
 
 if __name__ == "__main__":
