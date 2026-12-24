@@ -38,7 +38,7 @@ class IngestionCliTests(unittest.TestCase):
             self.assertEqual(payload["dataset_id"], "demo-m1")
             self.assertEqual(payload["row_count"], 2)
             self.assertEqual(len(payload["sha256"]), 64)
-            self.assertTrue(payload["quality"]["is_clean"])
+            self.assertEqual(payload["quality"]["issues"], [])
             self.assertTrue((folder / "manifest.json").exists())
 
     def test_cli_rejects_invalid_asset_class(self):
