@@ -23,7 +23,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-The `market-research` command runs a common-window strategy suite on a normalized historical CSV and exports a provenance-tagged JSON report. See [the research CLI guide](docs/RESEARCH_CLI.md).
+The `market-research` command runs a common-window strategy suite on a normalized historical CSV and exports a provenance-tagged JSON report. See [the research CLI guide](docs/RESEARCH_CLI.md). The static [Market Research Desk](site/index.html) imports these JSON reports locally in the browser and displays the ranking, fold-level evidence and data-quality audit.
 
 ## Design principles
 
