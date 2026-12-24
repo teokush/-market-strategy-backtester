@@ -5,8 +5,9 @@ Updated: 2026-12-24
 ## Verified repository state
 
 - Default branch: main.
-- Latest inspected commit: 434a6a0a1ad935be6a674734944959381efe6073.
-- GitHub Actions: the latest verified unit-test runs #88 and #89 completed successfully; a later run is queued/running after the dashboard deployment workflow changes.
+- Latest inspected commit: 20fe40d3d1d74f0594a05c8d0854e5438f4f8eb9.
+- GitHub Actions unit-test run #96 completed successfully on this commit.
+- The dashboard deployment workflow is present and manually triggerable. First enable **Settings → Pages → Build and deployment → Source: GitHub Actions**, then run **Deploy research dashboard** from Actions. The connected GitHub integration cannot change this repository setting.
 - Added a common-window walk-forward strategy suite, provisional OOS ranking, a CSV research CLI, per-fold report details, and an embedded dataset-quality audit.
 - Added a static browser report viewer at `site/index.html`; it reads report JSON locally and displays metadata, quality warnings, strategy comparisons and fold Sharpe values.
 - Added a GitHub Pages deployment workflow. The repository owner must enable Pages once under Settings → Pages → Build and deployment → Source: GitHub Actions; the connected GitHub integration cannot enable the repository setting itself.
