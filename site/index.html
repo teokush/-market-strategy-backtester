@@ -20,12 +20,12 @@ function render(r){
  if(!r||r.report_type!=="educational_historical_research"||!Array.isArray(r.ranking))throw Error("Unsupported research report format.");
  const demoMode=r.demo_mode===true;$("demoBanner").classList.toggle("visible",demoMode);
  $("market").textContent=safe(r.market);$("timeframe").textContent=safe(r.timeframe);$("bars").textContent=safe(r.dataset&&r.dataset.rows);
- const count=r.ranking.filter(x=>x.eligible).length;$("eligible").textContent=count+" / "+r.ranking.length;
+ const count=r.ranking.filter(x=>x.eligible).length;$("eligible").textContent=demoMode?"SAMPLE ONLY":(count+" / "+r.ranking.length);
  const d=r.dataset||{},a=r.assumptions||{},pairs=[["Dataset",d.file_name],["Coverage",safe(d.start_utc)+" → "+safe(d.end_utc)],["SHA-256",d.sha256],["Transaction cost",safe(a.transaction_cost_bps)+" bps"],["Walk-forward","Train "+safe(a.initial_train_bars)+" / Test "+safe(a.test_bars)+" / Warm-up "+safe(a.warmup_bars)],["Annualization",safe(a.periods_per_year)+" periods/year"]];
  $("metadata").replaceChildren(...pairs.map(p=>{const n=document.createElement("div");n.append(el("b",p[0]),el("span",safe(p[1])));return n}));
  const q=r.data_quality||{};$("quality").textContent=(q.is_clean?"No detected issues":"Issues detected")+" · "+safe(q.candle_count)+" bars · "+safe(q.duplicate_timestamps)+" duplicates · "+safe(q.estimated_missing_intervals)+" estimated missing intervals · "+safe(q.irregular_intervals)+" irregular intervals"+(q.issues&&q.issues.length?" · "+q.issues.join("; "):"");
  $("quality").className="status "+(q.is_clean?"good":"warn");$("notice").textContent=demoMode?"Illustrative sample view loaded. No real dataset or empirical strategy result is represented.":("Loaded "+safe(r.market)+" / "+safe(r.timeframe)+". "+count+" of "+r.ranking.length+" strategies meet the configured evidence thresholds.");$("notice").className="status section "+(demoMode?"warn":(count?"good":"warn"));
- const body=$("ranking");body.replaceChildren();r.ranking.forEach(x=>{const s=x.summary||{},tr=document.createElement("tr");tr.append(el("td",safe(x.strategy)),el("td",x.eligible?"ELIGIBLE":"NOT RANKED","pill "+(x.eligible?"eligible":"excluded")),el("td",fmt(s.sharpe_ratio,3)),el("td",pct(s.annualized_return)),el("td",pct(s.max_drawdown)),el("td",pct(s.win_period_rate)),el("td",safe(s.periods)),el("td",safe(x.folds)));body.append(tr)});
+ const body=$("ranking");body.replaceChildren();r.ranking.forEach(x=>{const s=x.summary||{},tr=document.createElement("tr");tr.append(el("td",safe(x.strategy)),el("td",demoMode?"SAMPLE ONLY":(x.eligible?"ELIGIBLE":"NOT RANKED"),"pill "+(demoMode?"excluded":(x.eligible?"eligible":"excluded"))),el("td",fmt(s.sharpe_ratio,3)),el("td",pct(s.annualized_return)),el("td",pct(s.max_drawdown)),el("td",pct(s.win_period_rate)),el("td",safe(s.periods)),el("td",safe(x.folds)));body.append(tr)});
  draw(r.ranking);
 }
 function draw(items){
