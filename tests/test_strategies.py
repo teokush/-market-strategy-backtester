@@ -147,7 +147,7 @@ class StrategyResearchTests(unittest.TestCase):
     def test_bollinger_breakout_detects_extreme_close(self):
         base = [make_candle(i, 100, 101, 99, 100) for i in range(19)]
         high = base + [make_candle(19, 100, 201, 99, 200)]
-        low = base + [make_candle(19, 100, 101, -1, 0)]
+        low = base + [make_candle(19, 100, 101, 1, 2)]
         strategy = BollingerBandBreakout(period=20, deviations=2)
         self.assertEqual(strategy.signal(high, 19), 1)
         self.assertEqual(strategy.signal(low, 19), -1)
