@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from market_backtester.models import Candle
 from market_backtester.research import evaluate_strategy_suite, rank_walk_forward_reports
-from market_backtester.strategies import MovingAverageCross
+from market_backtester.strategies import MovingAverageCross, BollingerBandBreakout
 
 
 def candles(count=180):
@@ -18,7 +18,7 @@ def candles(count=180):
 class ResearchSuiteTests(unittest.TestCase):
     def test_suite_uses_common_market_and_timeframe(self):
         suite = evaluate_strategy_suite(
-            candles(), [MovingAverageCross(3, 8), MovingAverageCross(5, 12)],
+            candles(), [MovingAverageCross(3, 8), BollingerBandBreakout(10, 2.0)],
             market="TEST", timeframe="1H",
             initial_train_bars=50, test_bars=30, warmup_bars=20,
         )
