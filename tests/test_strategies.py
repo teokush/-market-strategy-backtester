@@ -27,7 +27,7 @@ class StrategyResearchTests(unittest.TestCase):
         values = indicator.values(candles, 79)
         self.assertIsNotNone(values["span_a"])
         self.assertIsNotNone(values["span_b"])
-        self.assertAlmostEqual(values["tenkan"], 178.5)
+        self.assertAlmostEqual(values["tenkan"], 175.5)
 
     def test_ichimoku_does_not_use_future_candles(self):
         base = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(80)]
