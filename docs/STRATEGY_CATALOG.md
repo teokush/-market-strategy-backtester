@@ -4,7 +4,7 @@ This is the working inventory from the Market Strategy Learning Project. Status 
 
 | # | Method | Initial eligible data | Status |
 |---:|---|---|---|
-| 1 | Hanging Man / candlestick reversal | OHLC | Research specification needed |
+| 1 | Hanging Man / candlestick reversal | OHLC | **Implemented:** objective candidate geometry plus next-candle close-below-low confirmation; unvalidated research hypothesis |
 | 2 | General candlestick patterns | OHLC | Research specification needed |
 | 3 | Fibonacci retracements/extensions | OHLC | Swing-anchor rules needed |
 | 4 | Three-point chart patterns / five-wave structures | OHLC | Objective definitions needed |
@@ -35,6 +35,9 @@ This is the working inventory from the Market Strategy Learning Project. Status 
 - **Gold and silver:** test price-based methods with a documented feed; session assumptions must match the selected market.
 - **Synthetic indices:** use the correct Deriv historical feed. Do not assume centralized traded volume, macroeconomic drivers or conventional exchange sessions. Digit-distribution remains a separate statistical study.
 
-## First coded baseline
+## Implemented research baselines
 
-The repository currently includes a simple moving-average crossover as an engine smoke test. It is not a selected strategy or a performance claim.
+- **Moving-average crossover:** engine smoke-test baseline; not a selected strategy or performance claim.
+- **Hanging Man confirmation:** a candidate candle must have a non-zero body, lower shadow at least 2x body, upper shadow no more than 0.3x body, and body lower edge in the upper 40% of its range. A bearish signal requires the next completed candle to close below the candidate low. This is an explicit operational definition for reproducibility, not a claim that it is the only accepted definition or that it has predictive value.
+
+Both implementations remain unvalidated. No strategy ranking is justified until instrument-specific datasets, costs, out-of-sample tests and robustness checks are available.
