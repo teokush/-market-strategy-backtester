@@ -13,6 +13,7 @@ This repository starts with a small, auditable foundation:
 - A Deriv historical candle request builder and response normalizer (transport remains separate).
 - A non-destructive dataset quality auditor for timestamp order, timezone, numeric validity and possible gaps.
 - A JSON dataset registry for provenance, date coverage, checksums and explicit licence-status tracking.
+- A local ingestion pipeline that loads CSVs, audits them, fingerprints source files and registers metadata without modifying source data.
 - Basic performance statistics and provisional ranking utilities.
 - A baseline moving-average crossover strategy.
 - Unit tests using synthetic fixtures.
@@ -53,6 +54,7 @@ python -m unittest discover -s tests -v
 - `src/market_backtester/deriv.py`: Deriv historical candle request/response normalization.
 - `src/market_backtester/quality.py`: non-destructive dataset quality auditing.
 - `src/market_backtester/registry.py`: dataset provenance and licence metadata registry.
+- `src/market_backtester/pipeline.py`: local CSV ingestion, audit, fingerprint and registry workflow.
 - `src/market_backtester/ranking.py`: provisional eligibility and sorting.
 - `tests/`: deterministic unit tests.
 - `docs/STRATEGY_CATALOG.md`: strategy inventory and implementation status.
@@ -60,6 +62,7 @@ python -m unittest discover -s tests -v
 - `docs/DERIV_ADAPTER.md`: Deriv adapter contract and limitations.
 - `docs/DATA_QUALITY.md`: dataset integrity checks and interpretation cautions.
 - `docs/DATASET_REGISTRY.md`: manifest format, metadata validation and licence-status meanings.
+- `docs/INGESTION_PIPELINE.md`: end-to-end local dataset ingestion workflow.
 
 ## Roadmap
 
