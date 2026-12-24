@@ -9,7 +9,7 @@ Updated: 2026-12-24
 - GitHub Actions Tests run #103 completed successfully on that exact commit.
 - CI installed the package and ran **70 unit tests; all 70 passed**.
 - The passing suite covers candle loading, Deriv request/response normalization, backtest engine timing/costs, ingestion and provenance, data-quality audits, specialist CSV adapters, ranking eligibility, all currently implemented strategy components, and walk-forward validation.
-- The static dashboard is deployed through GitHub Pages. It imports a generated research JSON report locally in the browser; it does not run the Python engine itself. The built-in sample view now displays a persistent demonstration-only warning, labels the eligibility metric as sample-only, and prevents sample rows from appearing as eligible research results.
+- The static dashboard is deployed through GitHub Pages. It imports a generated research JSON report locally in the browser; it does not run the Python engine itself. The built-in sample view now displays a persistent demonstration-only warning, labels the eligibility metric as sample-only, and prevents sample rows from appearing as eligible research results. The Pages workflow now deploys automatically on pushes to `main` and still supports manual dispatch.
 - A post-ranking live market-observation dashboard has been recorded as [Issue #1](https://github.com/teokush/-market-strategy-backtester/issues/1). It is sequenced after historical validation and ranking.
 
 ## What the passing CI run proves
