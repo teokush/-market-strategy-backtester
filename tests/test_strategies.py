@@ -81,5 +81,50 @@ class StrategyResearchTests(unittest.TestCase):
             ConfirmedStructureBreak(lookback=1)
 
 
+    def test_moving_average_cross_directions_and_warmup(self):
+        rising = [make_candle(i, 10+i, 11+i, 9+i, 10+i) for i in range(35)]
+        falling = [make_candle(i, 50-i, 51-i, 49-i, 50-i) for i in range(35)]
+        from market_backtester.strategies import MovingAverageCross
+        strategy = MovingAverageCross(fast=3, slow=5)
+        self.assertEqual(strategy.signal(rising, 3), 0)
+        self.assertEqual(strategy.signal(rising, 10), 1)
+        self.assertEqual(strategy.signal(falling, 10), -1)
+
+    def test_adx_flat_market_returns_zero_tuple(self):
+        flat = [make_candle(i, 100, 100, 100, 100) for i in range(35)]
+        values = adx_values(flat, 34, period=14)
+        self.assertEqual(values, (0.0, 0.0, 0.0))
+
+    def test_adx_rejects_index_outside_history(self):
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(35)]
+        with self.assertRaises(IndexError):
+            adx_values(candles, len(candles), period=14)
+
+    def test_bollinger_flat_series_has_zero_width(self):
+        flat = [make_candle(i, 100, 101, 99, 100) for i in range(20)]
+        middle, upper, lower = bollinger_bands(flat, 19, period=20)
+        self.assertEqual((middle, upper, lower), (100.0, 100.0, 100.0))
+
+    def test_hanging_man_rejects_doji_candidate(self):
+        doji = make_candle(0, 10, 11, 8, 10)
+        confirm = make_candle(1, 8, 8.5, 7.5, 7.8)
+        self.assertEqual(HangingManConfirmation().signal([doji, confirm], 1), 0)
+
+    def test_strategy_signals_are_bounded(self):
+        from market_backtester.strategies import MovingAverageCross
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(90)]
+        strategies = [
+            MovingAverageCross(),
+            HangingManConfirmation(),
+            IchimokuCloudCross(),
+            BollingerBandBreakout(),
+            IchimokuADXFilter(),
+            ConfirmedStructureBreak(),
+        ]
+        for strategy in strategies:
+            for index in range(len(candles)):
+                self.assertIn(strategy.signal(candles, index), (-1, 0, 1), strategy.name)
+
+
 if __name__ == "__main__":
     unittest.main()
