@@ -15,7 +15,8 @@ from .strategies import (
 )
 from .registry import DatasetMetadata, read_registry, write_registry, sha256_file
 from .pipeline import IngestedDataset, ingest_and_register_csv
-from .validation import WalkForwardFold, WalkForwardReport, walk_forward_evaluate\nfrom .integrations import ExternalTradeRecord, import_marketlab_csv, import_ticklab_csv, external_record_counts
+from .validation import WalkForwardFold, WalkForwardReport, walk_forward_evaluate
+from .integrations import ExternalTradeRecord, import_marketlab_csv, import_ticklab_csv, external_record_counts
 
 __all__ = [
     "BacktestEngine",
@@ -39,5 +40,9 @@ __all__ = [
     "ingest_and_register_csv",
     "WalkForwardFold",
     "WalkForwardReport",
-    "walk_forward_evaluate",\n    "ExternalTradeRecord",\n    "import_marketlab_csv",\n    "import_ticklab_csv",\n    "external_record_counts",
+    "walk_forward_evaluate",
+    "ExternalTradeRecord",
+    "import_marketlab_csv",
+    "import_ticklab_csv",
+    "external_record_counts",
 ]
