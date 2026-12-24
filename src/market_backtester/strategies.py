@@ -157,6 +157,8 @@ def adx_values(candles: Sequence[Candle], index: int, period=14):
     """Return Wilder-smoothed ADX/+DI/-DI at index; None until warm-up completes."""
     if period < 2:
         raise ValueError("ADX period must be >= 2")
+    if index < 0 or index >= len(candles):
+        raise IndexError("index outside candle sequence")
     if index < 2 * period:
         return None
     tr, plus_dm, minus_dm = [], [], []
@@ -175,7 +177,7 @@ def adx_values(candles: Sequence[Candle], index: int, period=14):
 
     def dx_for(st, sp, sm):
         if st == 0:
-            return 0.0
+            return 0.0, 0.0, 0.0
         pdi, mdi = 100 * sp / st, 100 * sm / st
         denom = pdi + mdi
         dx = 0.0 if denom == 0 else 100 * abs(pdi - mdi) / denom
