@@ -126,5 +126,32 @@ class StrategyResearchTests(unittest.TestCase):
                 self.assertIn(strategy.signal(candles, index), (-1, 0, 1), strategy.name)
 
 
+    def test_every_implemented_strategy_runs_through_engine(self):
+        from market_backtester.engine import BacktestEngine
+        from market_backtester.strategies import MovingAverageCross
+        candles = [make_candle(i, 100+i*0.2, 102+i*0.2, 99+i*0.2, 101+i*0.2) for i in range(100)]
+        strategies = [
+            MovingAverageCross(),
+            HangingManConfirmation(),
+            IchimokuCloudCross(),
+            BollingerBandBreakout(),
+            IchimokuADXFilter(),
+            ConfirmedStructureBreak(),
+        ]
+        engine = BacktestEngine(transaction_cost_bps=2, periods_per_year=252)
+        for strategy in strategies:
+            result = engine.run(candles, strategy, market="SYNTHETIC_TEST", timeframe="1H")
+            self.assertEqual(len(result.period_returns), len(candles) - 2, strategy.name)
+            self.assertTrue(all(value in (-1, 0, 1) for value in result.exposures), strategy.name)
+
+    def test_bollinger_breakout_detects_extreme_close(self):
+        base = [make_candle(i, 100, 101, 99, 100) for i in range(19)]
+        high = base + [make_candle(19, 100, 201, 99, 200)]
+        low = base + [make_candle(19, 100, 101, -1, 0)]
+        strategy = BollingerBandBreakout(period=20, deviations=2)
+        self.assertEqual(strategy.signal(high, 19), 1)
+        self.assertEqual(strategy.signal(low, 19), -1)
+
+
 if __name__ == "__main__":
     unittest.main()
