@@ -5,10 +5,12 @@ Updated: 2026-12-24
 ## Verified repository state
 
 - Default branch: main.
-- Latest inspected commit: b7e2e5c5edb28db3337848412d1956e5201dcc9e.
-- Latest GitHub Actions run inspected: Tests #65; completed successfully.
+- Latest inspected commit: 434a6a0a1ad935be6a674734944959381efe6073.
+- GitHub Actions: the latest verified unit-test runs #88 and #89 completed successfully; a later run is queued/running after the dashboard deployment workflow changes.
+- Added a common-window walk-forward strategy suite, provisional OOS ranking, a CSV research CLI, per-fold report details, and an embedded dataset-quality audit.
+- Added a static browser report viewer at `site/index.html`; it reads report JSON locally and displays metadata, quality warnings, strategy comparisons and fold Sharpe values.
+- Added a GitHub Pages deployment workflow. The repository owner must enable Pages once under Settings → Pages → Build and deployment → Source: GitHub Actions; the connected GitHub integration cannot enable the repository setting itself.
 - The repository contains the deterministic OHLC research engine, candle/data models, CSV ingestion and quality checks, dataset registry, Deriv candle request/response normalisation, provisional ranking utilities, chronological walk-forward validation, specialist read-only adapters, strategy inventory, documentation and unit tests.
-- The strategy learning library is maintained separately at https://github.com/teokush/market-strategy-library.
 
 ## What a passing CI run proves
 
