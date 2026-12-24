@@ -14,8 +14,10 @@ Every run must record:
 ## Execution assumptions
 
 - Signals use completed bars only.
-- A signal formed at bar close is applied no earlier than the next bar open.
-- Costs are charged when exposure changes.
+- A signal formed at bar close i is applied at the open of bar i+1.
+- The position is marked at the open of bar i+2, so the measured open-to-open interval includes the intervening candle movement and the gap into the next open.
+- The final candle does not create a completed return interval.
+- Costs are charged when exposure changes; the current simplified cost model is a configurable bps estimate, not a broker-specific fill model.
 - No future data, revised labels or repainting indicators may influence earlier decisions.
 - OHLC bars cannot reveal intrabar ordering. Stop/target studies need lower-resolution data or conservative ambiguity handling.
 
