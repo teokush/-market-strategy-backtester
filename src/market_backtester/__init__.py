@@ -15,6 +15,7 @@ from .strategies import (
 )
 from .registry import DatasetMetadata, read_registry, write_registry, sha256_file
 from .pipeline import IngestedDataset, ingest_and_register_csv
+from .validation import WalkForwardFold, WalkForwardReport, walk_forward_evaluate
 
 __all__ = [
     "BacktestEngine",
@@ -36,4 +37,7 @@ __all__ = [
     "sha256_file",
     "IngestedDataset",
     "ingest_and_register_csv",
+    "WalkForwardFold",
+    "WalkForwardReport",
+    "walk_forward_evaluate",
 ]
