@@ -17,6 +17,6 @@ market-research candles.csv --market EURUSD --timeframe 1H \
   --output eurusd-research.json
 ```
 
-The JSON report records the source filename, SHA-256, row count, date coverage, assumptions, out-of-sample summaries, ranking eligibility and reasons. Run each instrument/timeframe separately. Never compare scores across unlike markets or timeframes.
+The JSON report records the source filename, SHA-256, row count, date coverage, candle-quality audit, assumptions, fold-level and combined out-of-sample summaries, ranking eligibility and reasons. The optional expected-interval setting flags cadence gaps for review; it does not fill or repair bars. Run each instrument/timeframe separately. Never compare scores across unlike markets or timeframes.
 
 This is an educational historical research utility. It has no broker connection, live signals or order execution.
