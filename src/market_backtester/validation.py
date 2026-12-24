@@ -86,6 +86,8 @@ def walk_forward_evaluate(
     backtester = engine or BacktestEngine()
     folds = []
     all_returns = []
+    all_timestamps = []
+    all_exposures = []
     fold_number = 0
     test_start = initial_train_bars
 
@@ -122,6 +124,8 @@ def walk_forward_evaluate(
             )
         )
         all_returns.extend(fold_result.period_returns)
+        all_timestamps.extend(fold_result.timestamps)
+        all_exposures.extend(fold_result.exposures)
         test_start += step
 
     if not all_returns:
@@ -139,10 +143,10 @@ def walk_forward_evaluate(
         strategy=strategy.name,
         market=market,
         timeframe=timeframe,
-        timestamps=tuple(candles[0].timestamp for _ in all_returns),
+        timestamps=tuple(all_timestamps),
         equity_curve=tuple(equity),
         period_returns=tuple(all_returns),
-        exposures=tuple(0 for _ in all_returns),
+        exposures=tuple(all_exposures),
         transaction_cost_bps=backtester.transaction_cost_bps,
     )
     combined_summary = backtester.summarize(combined)
