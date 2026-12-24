@@ -3,8 +3,9 @@ from datetime import datetime, timedelta, timezone
 
 from market_backtester.models import Candle
 from market_backtester.strategies import (
-    HangingManConfirmation, IchimokuCloud, BollingerBandBreakout,
-    bollinger_bands, adx_values, IchimokuADXFilter, ConfirmedStructureBreak,
+    HangingManConfirmation, IchimokuCloud, IchimokuCloudCross,
+    BollingerBandBreakout, bollinger_bands, adx_values,
+    IchimokuADXFilter, ConfirmedStructureBreak,
 )
 
 
@@ -14,7 +15,8 @@ def make_candle(i, open_, high, low, close):
 
 class StrategyResearchTests(unittest.TestCase):
     def test_hanging_man_confirmation(self):
-        pattern = make_candle(0, 10.8, 11.1, 8.8, 11.0)
+        # Upper shadow is 0.05, within the configured 0.3 x 0.2 body limit.
+        pattern = make_candle(0, 10.8, 11.05, 8.8, 11.0)
         confirm = make_candle(1, 9.0, 9.2, 8.5, 8.7)
         self.assertEqual(HangingManConfirmation().signal([pattern, confirm], 1), -1)
 
@@ -31,6 +33,10 @@ class StrategyResearchTests(unittest.TestCase):
         base = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(80)]
         altered = base + [make_candle(80, 10000, 11000, 9000, 10500)]
         self.assertEqual(IchimokuCloud().values(base, 79), IchimokuCloud().values(altered, 79))
+
+    def test_ichimoku_strategy_neutral_during_warmup(self):
+        candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(80)]
+        self.assertEqual(IchimokuCloudCross().signal(candles, 20), 0)
 
     def test_bollinger_bands_warmup_and_values(self):
         candles = [make_candle(i, 10+i, 11+i, 9+i, 10+i) for i in range(20)]
@@ -49,9 +55,8 @@ class StrategyResearchTests(unittest.TestCase):
         self.assertIsNone(adx_values(candles, 20, period=14))
         values = adx_values(candles, 39, period=14)
         self.assertIsNotNone(values)
-        self.assertTrue(0 <= values[0] <= 100)
-        self.assertTrue(0 <= values[1] <= 100)
-        self.assertTrue(0 <= values[2] <= 100)
+        for value in values:
+            self.assertTrue(0 <= value <= 100)
 
     def test_adx_filter_is_neutral_during_warmup(self):
         candles = [make_candle(i, 100+i, 102+i, 99+i, 101+i) for i in range(60)]
