@@ -12,7 +12,7 @@ A research-only, historical testing platform for comparing deterministic strateg
 - Research strategies/indicators: moving-average crossover, Hanging Man confirmation, Ichimoku cloud cross, Wilder ADX, Bollinger Bands, Ichimoku+ADX filter, and a simplified rolling-range structure-break proxy.
 - Deterministic unit tests with synthetic fixtures.
 
-The strategy inventory remains a research backlog. Implemented rules are not evidence of predictive value or profitability.
+The full 23-item strategy inventory, project map, research references, asset compatibility, implementation status and remaining work are documented in [PROJECT_MASTER_INDEX.md](docs/PROJECT_MASTER_INDEX.md) and [STRATEGY_CATALOG.md](docs/STRATEGY_CATALOG.md). The inventory is not a claim that every method has been coded or validated. Implemented rules are not evidence of predictive value or profitability.
 
 ## Quick start
 
