@@ -56,3 +56,8 @@ python -m unittest discover -s tests -v
 - `docs/VALIDATION_PROTOCOL.md`: testing and ranking rules.
 
 The [Market Multipliers Analyzer](https://github.com/teokush/market-multiplier-analyzer) and [TickLab](https://github.com/teokush/ticklab) remain separate specialist projects. Their CSV exports can be imported using the adapters documented in [SPECIALIST_INTEGRATIONS.md](docs/SPECIALIST_INTEGRATIONS.md); their metrics are not pooled into the central OHLC rankings.
+
+
+## Release status
+
+See [the release status register](docs/RELEASE_STATUS.md) for verified software state, empirical-data blockers and the evidence required before publishing strategy comparisons.
