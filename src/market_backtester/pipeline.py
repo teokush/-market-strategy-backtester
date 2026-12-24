@@ -5,7 +5,7 @@ to brokers, accounts, streaming feeds, or order-routing systems.
 """
 
 from dataclasses import asdict, dataclass
-from datetime import timezone
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -84,7 +84,7 @@ def ingest_and_register_csv(
         licence_status=licence_status,
         source_file=str(source),
         sha256=sha256_file(source),
-        retrieved_at_utc=__import__("datetime").datetime.now(timezone.utc),
+        retrieved_at_utc=datetime.now(timezone.utc),
         row_count=len(candles),
         quality_report_ref=str(report_path),
     )
