@@ -5,38 +5,49 @@ Updated: 2026-12-24
 ## Verified repository state
 
 - Default branch: main.
-- Latest inspected commit: 20fe40d3d1d74f0594a05c8d0854e5438f4f8eb9.
-- GitHub Actions unit-test run #96 completed successfully on this commit.
-- The dashboard deployment workflow is present and manually triggerable. First enable **Settings → Pages → Build and deployment → Source: GitHub Actions**, then run **Deploy research dashboard** from Actions. The connected GitHub integration cannot change this repository setting.
-- Added a common-window walk-forward strategy suite, provisional OOS ranking, a CSV research CLI, per-fold report details, and an embedded dataset-quality audit.
-- Added a static browser report viewer at `site/index.html`; it reads report JSON locally and displays metadata, quality warnings, strategy comparisons and fold Sharpe values.
-- Added a GitHub Pages deployment workflow. The repository owner must enable Pages once under Settings → Pages → Build and deployment → Source: GitHub Actions; the connected GitHub integration cannot enable the repository setting itself.
-- The repository contains the deterministic OHLC research engine, candle/data models, CSV ingestion and quality checks, dataset registry, Deriv candle request/response normalisation, provisional ranking utilities, chronological walk-forward validation, specialist read-only adapters, strategy inventory, documentation and unit tests.
+- Latest inspected commit: 7b05dbd57ae29f05e43deef5da8e846d8dd52b60.
+- GitHub Actions Tests run #103 completed successfully on that exact commit.
+- CI installed the package and ran **70 unit tests; all 70 passed**.
+- The passing suite covers candle loading, Deriv request/response normalization, backtest engine timing/costs, ingestion and provenance, data-quality audits, specialist CSV adapters, ranking eligibility, all currently implemented strategy components, and walk-forward validation.
+- The static dashboard is deployed through GitHub Pages. It imports a generated research JSON report locally in the browser; it does not run the Python engine itself.
+- A post-ranking live market-observation dashboard has been recorded as [Issue #1](https://github.com/teokush/-market-strategy-backtester/issues/1). It is sequenced after historical validation and ranking.
 
-## What a passing CI run proves
+## What the passing CI run proves
 
-It proves that the automated tests in that workflow passed for the tested code and fixtures. It does not prove that strategies are profitable, that market data are representative, or that any strategy is robust out of sample.
+It proves the tested software paths behave as expected on deterministic test fixtures. In particular, every currently implemented strategy passes the engine integration test. It does **not** establish predictive value, profitability, robustness, or empirical ranking on real markets. The sample ranking printed during CI is based on generated test candles and must not be treated as market evidence.
 
-## Remaining blockers to an empirical release
+## Current strategy implementation coverage
 
-The inspected repository tree does not contain a populated historical market-data collection. The dataset registry is a manifest mechanism, not a data provider. The Deriv module normalises request/response structures but does not fetch network data itself.
+The catalogue contains 23 research methods/topics. The currently implemented OHLC components are:
+- Moving-average crossover.
+- Hanging Man with an explicit next-candle confirmation rule.
+- Ichimoku cloud cross.
+- Wilder ADX calculation and Ichimoku+ADX filter.
+- Bollinger Bands breakout.
+- Simplified rolling-range structure-break proxy.
 
-The following remain unverified:
-- Real, licensed historical datasets for the requested forex, equity, gold, silver and synthetic-index instruments.
-- Complete implementation of all 23 catalogue entries; some are research specifications or explicit proxies.
-- Actual imported Analyzer and TickLab exports.
-- Multi-instrument/timeframe experiments with realistic instrument-specific costs.
-- Untouched out-of-sample results, sensitivity tests, regime analysis and uncertainty estimates.
-- Evidence-based rankings.
+The remaining catalogue entries are not complete strategy implementations. Some require objective rules, market-specific metadata, separate tick/option data, or source material before they can be coded reproducibly. The structure-break component is not a full ICT/SMC BOS/CHoCH implementation.
+
+## Empirical-data blockers
+
+The repository does not contain a populated, verified historical market-data collection. The dataset registry and `market-ingest` command record metadata and audit local CSVs; they do not supply market history or independently verify provider claims and licences. The Deriv module normalizes historical candle request/response structures but does not fetch data over a network.
+
+Therefore:
+- No real-market backtests have yet been established by this repository state.
+- No evidence-based strategy ranking can honestly be published yet.
+- No working live market feed has been connected or verified.
+- The browser dashboard currently displays imported historical report JSON; it is not a live feed terminal.
 
 ## Release policy
 
-Do not fill these gaps with fabricated candles, synthetic results presented as market evidence, guessed proprietary formulas, or unsupported performance rankings. Keep rankings marked unavailable until the data and validation requirements are met. Synthetic fixtures may be used for software tests only and must be labelled as such.
+Do not fill these gaps with fabricated candles, synthetic results presented as market evidence, guessed proprietary formulas, or unsupported performance rankings. Synthetic fixtures are for software tests only and must be labelled as such. Any future live observation layer must show feed timestamps, stale/missing data and source identity, and must remain separate from historical reports.
 
 ## Next reproducible work
 
-1. Add each licensed dataset to a documented local data directory and register its provenance.
-2. Run the quality audit and retain its report.
-3. Run each eligible strategy only on compatible instruments and timeframes.
-4. Preserve the exact code commit, strategy parameters, dataset hash, costs and validation split for every experiment.
-5. Publish per-market reports before considering any comparative ranking.
+1. Obtain historical datasets with documented provider, instrument, timeframe, date coverage and licence/permission.
+2. Store each source unchanged and register its provenance and SHA-256 fingerprint.
+3. Run the quality audit and review gaps against the instrument's actual calendar.
+4. Run only data-compatible implemented strategies on common chronological out-of-sample folds.
+5. Record exact code commit, strategy parameters, dataset hash, costs and validation split for every experiment.
+6. Publish per-market reports only after the evidence thresholds and robustness checks pass.
+7. Then implement and verify the separate live market-observation dashboard described in Issue #1.
