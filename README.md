@@ -23,6 +23,8 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
+The `market-research` command runs a common-window strategy suite on a normalized historical CSV and exports a provenance-tagged JSON report. See [the research CLI guide](docs/RESEARCH_CLI.md).
+
 ## Design principles
 
 1. Signals use completed bars and are applied no earlier than the next candle open.
