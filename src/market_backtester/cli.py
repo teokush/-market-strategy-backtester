@@ -102,6 +102,17 @@ def main(argv=None):
                 "strategy": item.strategy, "eligible": item.eligible,
                 "reason": item.reason, "score": item.score,
                 "folds": item.folds, "summary": asdict(item.summary),
+                "fold_details": [
+                    {
+                        "fold": fold.fold,
+                        "warmup_start_index": fold.warmup_start,
+                        "test_start_index": fold.test_start,
+                        "test_end_index": fold.test_end,
+                        "observations": fold.observations,
+                        "summary": asdict(fold.summary),
+                    }
+                    for fold in next(report for report in suite.reports if report.strategy == item.strategy).folds
+                ],
             }
             for item in ranking
         ],
