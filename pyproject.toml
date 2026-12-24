@@ -9,7 +9,10 @@ description = "Research-only multi-asset historical strategy backtesting framewo
 requires-python = ">=3.11"
 dependencies = []
 
-[project.scripts]\nmarket-research = "market_backtester.cli:main"\n\n[tool.setuptools.packages.find]
+[project.scripts]
+market-research = "market_backtester.cli:main"
+
+[tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
