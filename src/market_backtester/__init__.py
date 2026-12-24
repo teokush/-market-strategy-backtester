@@ -2,7 +2,17 @@
 
 from .engine import BacktestEngine
 from .models import Candle, BacktestResult, PerformanceSummary
-from .strategies import MovingAverageCross
+from .strategies import (
+    MovingAverageCross,
+    HangingManConfirmation,
+    IchimokuCloud,
+    IchimokuCloudCross,
+    BollingerBandBreakout,
+    bollinger_bands,
+    adx_values,
+    IchimokuADXFilter,
+    ConfirmedStructureBreak,
+)
 from .registry import DatasetMetadata, read_registry, write_registry, sha256_file
 from .pipeline import IngestedDataset, ingest_and_register_csv
 
@@ -12,6 +22,14 @@ __all__ = [
     "BacktestResult",
     "PerformanceSummary",
     "MovingAverageCross",
+    "HangingManConfirmation",
+    "IchimokuCloud",
+    "IchimokuCloudCross",
+    "BollingerBandBreakout",
+    "bollinger_bands",
+    "adx_values",
+    "IchimokuADXFilter",
+    "ConfirmedStructureBreak",
     "DatasetMetadata",
     "read_registry",
     "write_registry",
