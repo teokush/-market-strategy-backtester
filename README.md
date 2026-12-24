@@ -11,6 +11,7 @@ This repository starts with a small, auditable foundation:
 - A deterministic signal/backtest engine with explicit next-bar-open application.
 - A normalized, timezone-aware CSV candle loader.
 - A Deriv historical candle request builder and response normalizer (transport remains separate).
+- A non-destructive dataset quality auditor for timestamp order, timezone, numeric validity and possible gaps.
 - Basic performance statistics and provisional ranking utilities.
 - A baseline moving-average crossover strategy.
 - Unit tests using synthetic fixtures.
@@ -49,11 +50,13 @@ python -m unittest discover -s tests -v
 - `src/market_backtester/strategies.py`: first baseline strategy.
 - `src/market_backtester/data.py`: normalized CSV ingestion.
 - `src/market_backtester/deriv.py`: Deriv historical candle request/response normalization.
+- `src/market_backtester/quality.py`: non-destructive dataset quality auditing.
 - `src/market_backtester/ranking.py`: provisional eligibility and sorting.
 - `tests/`: deterministic unit tests.
 - `docs/STRATEGY_CATALOG.md`: strategy inventory and implementation status.
 - `docs/VALIDATION_PROTOCOL.md`: testing and ranking rules.
 - `docs/DERIV_ADAPTER.md`: Deriv adapter contract and limitations.
+- `docs/DATA_QUALITY.md`: dataset integrity checks and interpretation cautions.
 
 ## Roadmap
 
