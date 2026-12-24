@@ -1,4 +1,4 @@
-"""Simple event-driven engine with next-bar-open signal application."""
+"""Event-driven engine: close signal, next-open entry, next-open mark-to-market."""
 
 from math import sqrt
 from statistics import mean, pstdev
@@ -37,26 +37,28 @@ class BacktestEngine:
         returns: list[float] = []
         exposures: list[int] = []
         timestamps = []
-
-        # Signal from candle i is applied at candle i+1 open.
-        # Return from open(i+1) to close(i+1) is then attributed to that exposure.
         current_exposure = 0
-        for i in range(len(candles) - 1):
+
+        # Signal uses completed candle i. Enter at open(i+1), then mark the
+        # holding-period return at open(i+2), including the intervening gap.
+        # The final candle cannot complete another open-to-open interval.
+        for i in range(len(candles) - 2):
             desired = int(strategy.signal(candles, i))
             if desired not in (-1, 0, 1):
                 raise ValueError("strategy signal must be -1, 0 or 1")
 
-            next_bar = candles[i + 1]
+            entry_bar = candles[i + 1]
+            exit_bar = candles[i + 2]
             turnover = abs(desired - current_exposure)
             cost = turnover * self.transaction_cost_bps / 10_000
-            gross_return = desired * (next_bar.close / next_bar.open - 1.0)
+            gross_return = desired * (exit_bar.open / entry_bar.open - 1.0)
             net_return = gross_return - cost
 
             equity *= 1.0 + net_return
             returns.append(net_return)
             curve.append(equity)
             exposures.append(desired)
-            timestamps.append(next_bar.timestamp)
+            timestamps.append(exit_bar.timestamp)
             current_exposure = desired
 
         return BacktestResult(
@@ -83,8 +85,8 @@ class BacktestEngine:
             else -1.0
         )
         volatility = pstdev(values) * sqrt(self.periods_per_year) if len(values) > 1 else 0.0
-        avg = mean(values)
-        sharpe = (avg / pstdev(values) * sqrt(self.periods_per_year)) if len(values) > 1 and pstdev(values) else 0.0
+        deviation = pstdev(values)
+        sharpe = (mean(values) / deviation * sqrt(self.periods_per_year)) if len(values) > 1 and deviation else 0.0
 
         peak = result.equity_curve[0]
         max_drawdown = 0.0
