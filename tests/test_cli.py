@@ -36,6 +36,8 @@ class CliTests(unittest.TestCase):
             self.assertEqual(len(payload["dataset"]["sha256"]), 64)
             self.assertEqual(payload["ranking"][0]["strategy"], "moving_average_crossover")
             self.assertEqual(payload["market"], "TEST")
+            self.assertTrue(payload["data_quality"]["is_clean"])
+            self.assertEqual(payload["data_quality"]["candle_count"], 180)
 
 
 if __name__ == "__main__":
